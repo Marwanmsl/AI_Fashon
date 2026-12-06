@@ -1,0 +1,3724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Fashion</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #f7f7f7;
+            color: #111;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            width: 100%;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid #e7e7e7;
+        }
+
+        .navbar-container {
+            max-width: 1450px;
+
+            min-height: 72px;
+
+            margin: auto;
+
+            padding: 0 28px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+        }
+
+        .logo {
+            color: #111;
+
+            text-decoration: none;
+
+            font-size: 21px;
+
+            font-weight: 900;
+
+            letter-spacing: 2px;
+
+            white-space: nowrap;
+        }
+
+        .logo span {
+            font-weight: 400;
+        }
+
+        .nav-tabs {
+            display: flex;
+
+            align-items: center;
+
+            gap: 3px;
+        }
+
+        .nav-tab {
+            position: relative;
+
+            border: none;
+
+            background: transparent;
+
+            color: #666;
+
+            padding: 12px 14px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            white-space: nowrap;
+
+            transition: 0.2s;
+        }
+
+        .nav-tab:hover {
+            color: #111;
+        }
+
+        .nav-tab.active {
+            color: #111;
+        }
+
+        .nav-tab.active::after {
+            content: "";
+
+            position: absolute;
+
+            left: 14px;
+            right: 14px;
+
+            bottom: 2px;
+
+            height: 2px;
+
+            background: #111;
+
+            border-radius: 10px;
+        }
+
+        .cart-nav {
+            display: flex;
+
+            align-items: center;
+
+            gap: 5px;
+        }
+
+        .cart-count {
+            min-width: 19px;
+            height: 19px;
+
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 0 5px;
+
+            border-radius: 20px;
+
+            background: #111;
+
+            color: white;
+
+            font-size: 10px;
+        }
+
+        .admin-link {
+            margin-left: 8px;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            background: #111;
+
+            color: white;
+        }
+
+        .admin-link:hover {
+            background: #333;
+            color: white;
+        }
+
+        .admin-link.active::after {
+            display: none;
+        }
+
+
+        /* =====================================================
+           GENERAL
+        ===================================================== */
+
+        .page {
+            max-width: 1450px;
+
+            margin: auto;
+
+            padding: 35px 28px 80px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 32px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #777;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+            min-height: 530px;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,.80),
+                    rgba(0,0,0,.38),
+                    rgba(0,0,0,.05)
+                ),
+                url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85");
+
+            background-size: cover;
+
+            background-position: center;
+        }
+
+        .hero-content {
+            color: white;
+
+            max-width: 620px;
+
+            padding: 55px;
+        }
+
+        .hero-label {
+            text-transform: uppercase;
+
+            letter-spacing: 3px;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+
+            opacity: .8;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 76px);
+
+            line-height: .95;
+
+            margin-bottom: 25px;
+
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 17px;
+
+            line-height: 1.7;
+
+            color: rgba(255,255,255,.85);
+
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            border: none;
+
+            padding: 13px 22px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .primary-btn {
+            background: white;
+
+            color: #111;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,.12);
+
+            color: white;
+
+            border: 1px solid rgba(255,255,255,.4);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.2);
+        }
+
+
+        /* =====================================================
+           QUICK CARDS
+        ===================================================== */
+
+        .quick-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-top: 25px;
+        }
+
+        .quick-card {
+            padding: 25px;
+
+            background: white;
+
+            border: 1px solid #e8e8e8;
+
+            border-radius: 16px;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,.06);
+        }
+
+        .quick-icon {
+            font-size: 27px;
+
+            margin-bottom: 15px;
+        }
+
+        .quick-card h3 {
+            margin-bottom: 6px;
+
+            font-size: 17px;
+        }
+
+        .quick-card p {
+            color: #777;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           SHOP CONTROLS
+        ===================================================== */
+
+        .shop-controls {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            flex: 1;
+
+            min-width: 240px;
+
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            height: 46px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            background: white;
+
+            padding: 0 16px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            border-color: #111;
+        }
+
+        .filter-select {
+            height: 46px;
+
+            padding: 0 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            background: white;
+
+            outline: none;
+
+            min-width: 140px;
+        }
+
+
+        /* =====================================================
+           PRODUCTS
+        ===================================================== */
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+
+            border: 1px solid #e8e8e8;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            transition: .25s;
+
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.08);
+        }
+
+        .product-image {
+            width: 100%;
+
+            height: 310px;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: #eee;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-category {
+            color: #999;
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 16px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+        .product-description {
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            min-height: 37px;
+
+            margin-bottom: 10px;
+        }
+
+        .product-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .product-price {
+            font-weight: 800;
+
+            font-size: 16px;
+        }
+
+        .add-btn {
+            border: none;
+
+            background: #111;
+
+            color: white;
+
+            padding: 9px 13px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .add-btn:hover {
+            background: #333;
+        }
+
+        .stock {
+            margin-top: 10px;
+
+            font-size: 11px;
+
+            color: #777;
+        }
+
+        .low-stock {
+            color: #c0392b;
+        }
+
+        .empty-products {
+            padding: 60px;
+
+            text-align: center;
+
+            background: white;
+
+            border-radius: 15px;
+
+            color: #777;
+        }
+
+
+        /* =====================================================
+           AI STYLIST
+        ===================================================== */
+
+        .ai-layout {
+            display: grid;
+
+            grid-template-columns: 1fr 350px;
+
+            gap: 22px;
+        }
+
+        .ai-panel {
+            background: white;
+
+            border: 1px solid #e7e7e7;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+        }
+
+        .ai-header {
+            padding: 18px 20px;
+
+            border-bottom: 1px solid #eee;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+        .ai-title {
+            font-weight: 800;
+        }
+
+        .ai-status {
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            font-size: 11px;
+
+            color: #555;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #35a853;
+        }
+
+        .chat-messages {
+            height: 450px;
+
+            overflow-y: auto;
+
+            padding: 20px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+        .message {
+            max-width: 78%;
+
+            padding: 12px 15px;
+
+            border-radius: 13px;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            white-space: pre-wrap;
+        }
+
+        .message.ai {
+            background: #f1f1f1;
+
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: #111;
+
+            color: white;
+
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            border-top: 1px solid #eee;
+
+            padding: 15px;
+
+            display: flex;
+
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+
+            border: 1px solid #ddd;
+
+            border-radius: 9px;
+
+            padding: 12px;
+
+            outline: none;
+
+            resize: none;
+
+            height: 45px;
+        }
+
+        .send-btn {
+            width: 80px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #111;
+
+            color: white;
+
+            font-weight: 700;
+        }
+
+        .ai-side {
+            background: white;
+
+            border: 1px solid #e7e7e7;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            height: fit-content;
+        }
+
+        .ai-side h3 {
+            margin-bottom: 10px;
+        }
+
+        .ai-side p {
+            color: #777;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+        .suggestion {
+            width: 100%;
+
+            text-align: left;
+
+            background: #f7f7f7;
+
+            border: 1px solid #eee;
+
+            padding: 12px;
+
+            border-radius: 9px;
+
+            margin-bottom: 8px;
+
+            font-size: 12px;
+        }
+
+        .suggestion:hover {
+            background: #eee;
+        }
+
+
+        /* =====================================================
+           VISION AI
+        ===================================================== */
+
+        .vision-layout {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 25px;
+        }
+
+        .vision-upload {
+            background: white;
+
+            border: 2px dashed #ccc;
+
+            border-radius: 18px;
+
+            min-height: 470px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 30px;
+
+            transition: .2s;
+        }
+
+        .vision-upload.dragover {
+            border-color: #111;
+
+            background: #f4f4f4;
+        }
+
+        .upload-content {
+            width: 100%;
+        }
+
+        .upload-icon {
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+        .upload-content h3 {
+            margin-bottom: 8px;
+        }
+
+        .upload-content p {
+            color: #777;
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .file-btn {
+            display: inline-block;
+
+            background: #111;
+
+            color: white;
+
+            padding: 12px 20px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 100%;
+
+            max-height: 350px;
+
+            border-radius: 12px;
+
+            display: none;
+
+            margin: auto;
+        }
+
+        .vision-result {
+            background: white;
+
+            border: 1px solid #e7e7e7;
+
+            border-radius: 18px;
+
+            padding: 24px;
+
+            min-height: 470px;
+        }
+
+        .vision-result h3 {
+            margin-bottom: 15px;
+        }
+
+        .vision-text {
+            white-space: pre-wrap;
+
+            color: #555;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+        .analyze-btn {
+            width: 100%;
+
+            border: none;
+
+            background: #111;
+
+            color: white;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            margin-top: 18px;
+
+            font-weight: 700;
+        }
+
+        .analyze-btn:disabled {
+            background: #aaa;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================================
+           VISION PRODUCTS
+        ===================================================== */
+
+        .vision-products {
+            margin-top: 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .mini-product {
+            display: flex;
+
+            gap: 10px;
+
+            padding: 10px;
+
+            background: #f7f7f7;
+
+            border-radius: 10px;
+        }
+
+        .mini-product img {
+            width: 65px;
+
+            height: 75px;
+
+            object-fit: cover;
+
+            border-radius: 7px;
+        }
+
+        .mini-product-info {
+            flex: 1;
+        }
+
+        .mini-product-name {
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .mini-product-price {
+            font-size: 12px;
+
+            color: #555;
+        }
+
+
+        /* =====================================================
+           CART
+        ===================================================== */
+
+        .cart-layout {
+            display: grid;
+
+            grid-template-columns: 1fr 350px;
+
+            gap: 25px;
+        }
+
+        .cart-items {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: white;
+
+            border: 1px solid #e7e7e7;
+
+            border-radius: 14px;
+
+            padding: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .cart-item img {
+            width: 85px;
+
+            height: 100px;
+
+            object-fit: cover;
+
+            border-radius: 8px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #777;
+
+            font-size: 13px;
+        }
+
+        .quantity-control {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .quantity-control button {
+            width: 28px;
+
+            height: 28px;
+
+            border: 1px solid #ddd;
+
+            background: white;
+
+            border-radius: 6px;
+        }
+
+        .remove-btn {
+            border: none;
+
+            background: transparent;
+
+            color: #c0392b;
+
+            font-size: 12px;
+        }
+
+        .cart-summary {
+            background: white;
+
+            border: 1px solid #e7e7e7;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            height: fit-content;
+
+            position: sticky;
+
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 12px;
+
+            color: #666;
+
+            font-size: 14px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eee;
+
+            padding-top: 15px;
+
+            margin-top: 15px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            font-weight: 800;
+
+            font-size: 18px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #111;
+
+            color: white;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           LOADING
+        ===================================================== */
+
+        .loading {
+            padding: 30px;
+
+            text-align: center;
+
+            color: #777;
+        }
+
+        .spinner {
+            width: 25px;
+
+            height: 25px;
+
+            border: 3px solid #ddd;
+
+            border-top-color: #111;
+
+            border-radius: 50%;
+
+            animation: spin .7s linear infinite;
+
+            margin: auto auto 10px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+            position: fixed;
+
+            bottom: 25px;
+
+            right: 25px;
+
+            z-index: 3000;
+
+            background: #111;
+
+            color: white;
+
+            padding: 13px 18px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            opacity: 0;
+
+            transform: translateY(15px);
+
+            pointer-events: none;
+
+            transition: .25s;
+        }
+
+        .toast.show {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .ai-layout,
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-side {
+                order: -1;
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar-container {
+                flex-direction: column;
+
+                padding: 15px 18px;
+
+                gap: 10px;
+            }
+
+            .nav-tabs {
+                width: 100%;
+
+                overflow-x: auto;
+
+                justify-content: flex-start;
+
+                scrollbar-width: none;
+            }
+
+            .nav-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-tab {
+                flex-shrink: 0;
+            }
+
+            .admin-link {
+                margin-left: 0;
+            }
+
+            .page {
+                padding: 25px 16px 60px;
+            }
+
+            .hero {
+                min-height: 500px;
+            }
+
+            .hero-content {
+                padding: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .vision-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .vision-products {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 520px) {
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 380px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .cart-item img {
+                width: 70px;
+
+                height: 85px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<header class="top-navbar">
+
+    <div class="navbar-container">
+
+        <a
+            href="#"
+            class="logo"
+            onclick="showTab('home', this)"
+        >
+            AI<span>FASHION</span>
+        </a>
+
+
+        <nav class="nav-tabs">
+
+            <button
+                class="nav-tab active"
+                data-tab="home"
+                onclick="showTab('home', this)"
+            >
+                Home
+            </button>
+
+            <button
+                class="nav-tab"
+                data-tab="shop"
+                onclick="showTab('shop', this)"
+            >
+                Shop
+            </button>
+
+            <button
+                class="nav-tab"
+                data-tab="women"
+                onclick="showTab('women', this)"
+            >
+                Women
+            </button>
+
+            <button
+                class="nav-tab"
+                data-tab="men"
+                onclick="showTab('men', this)"
+            >
+                Men
+            </button>
+
+            <button
+                class="nav-tab"
+                data-tab="stylist"
+                onclick="showTab('stylist', this)"
+            >
+                AI Stylist
+            </button>
+
+            <button
+                class="nav-tab"
+                data-tab="vision"
+                onclick="showTab('vision', this)"
+            >
+                Vision AI
+            </button>
+
+            <button
+                class="nav-tab cart-nav"
+                data-tab="cart"
+                onclick="showTab('cart', this)"
+            >
+                Cart
+
+                <span
+                    id="cartCount"
+                    class="cart-count"
+                >
+                    0
+                </span>
+
+            </button>
+
+            <a
+                href="/admin"
+                class="nav-tab admin-link"
+            >
+                Admin
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="page">
+
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+
+<section
+    id="home"
+    class="section active"
+>
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                AI Powered Fashion
+            </div>
+
+            <h1>
+                Fashion<br>
+                Meets AI.
+            </h1>
+
+            <p>
+                Discover fashion curated with artificial
+                intelligence. Find products, build outfits,
+                and use Vision AI to understand your style.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-btn"
+                    onclick="showTab('shop')"
+                >
+                    Explore Collection
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    onclick="showTab('vision')"
+                >
+                    Try Vision AI
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="quick-grid">
+
+        <div
+            class="quick-card"
+            onclick="showTab('shop')"
+        >
+
+            <div class="quick-icon">
+                🛍️
+            </div>
+
+            <h3>
+                Shop Collection
+            </h3>
+
+            <p>
+                Explore our complete fashion catalog.
+            </p>
+
+        </div>
+
+
+        <div
+            class="quick-card"
+            onclick="showTab('stylist')"
+        >
+
+            <div class="quick-icon">
+                ✨
+            </div>
+
+            <h3>
+                AI Stylist
+            </h3>
+
+            <p>
+                Ask AI for personalized fashion advice.
+            </p>
+
+        </div>
+
+
+        <div
+            class="quick-card"
+            onclick="showTab('vision')"
+        >
+
+            <div class="quick-icon">
+                👁️
+            </div>
+
+            <h3>
+                Vision AI
+            </h3>
+
+            <p>
+                Upload an outfit and find matching products.
+            </p>
+
+        </div>
+
+
+        <div
+            class="quick-card"
+            onclick="showTab('cart')"
+        >
+
+            <div class="quick-icon">
+                🛒
+            </div>
+
+            <h3>
+                Your Cart
+            </h3>
+
+            <p>
+                Review your selected products and checkout.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SHOP
+========================================================= -->
+
+<section
+    id="shop"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            Shop
+        </h2>
+
+        <p class="section-subtitle">
+            Discover our complete fashion collection.
+        </p>
+
+    </div>
+
+
+    <div class="shop-controls">
+
+        <div class="search-box">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search products..."
+                oninput="loadProducts()"
+            >
+
+        </div>
+
+
+        <select
+            id="categoryFilter"
+            class="filter-select"
+            onchange="loadProducts()"
+        >
+
+            <option value="">
+                All Categories
+            </option>
+
+            <option value="Blazers">
+                Blazers
+            </option>
+
+            <option value="Dresses">
+                Dresses
+            </option>
+
+            <option value="Hoodies">
+                Hoodies
+            </option>
+
+            <option value="Shirts">
+                Shirts
+            </option>
+
+            <option value="Tops">
+                Tops
+            </option>
+
+            <option value="Pants">
+                Pants
+            </option>
+
+            <option value="Polos">
+                Polos
+            </option>
+
+            <option value="Skirts">
+                Skirts
+            </option>
+
+        </select>
+
+
+        <select
+            id="priceFilter"
+            class="filter-select"
+            onchange="loadProducts()"
+        >
+
+            <option value="">
+                Any Price
+            </option>
+
+            <option value="100">
+                Under AED 100
+            </option>
+
+            <option value="150">
+                Under AED 150
+            </option>
+
+            <option value="200">
+                Under AED 200
+            </option>
+
+            <option value="300">
+                Under AED 300
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div
+        id="shopProducts"
+        class="product-grid"
+    ></div>
+
+</section>
+
+
+<!-- =========================================================
+     WOMEN
+========================================================= -->
+
+<section
+    id="women"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            Women's Collection
+        </h2>
+
+        <p class="section-subtitle">
+            Explore our women's fashion collection.
+        </p>
+
+    </div>
+
+
+    <div
+        id="womenProducts"
+        class="product-grid"
+    ></div>
+
+</section>
+
+
+<!-- =========================================================
+     MEN
+========================================================= -->
+
+<section
+    id="men"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            Men's Collection
+        </h2>
+
+        <p class="section-subtitle">
+            Explore our men's fashion collection.
+        </p>
+
+    </div>
+
+
+    <div
+        id="menProducts"
+        class="product-grid"
+    ></div>
+
+</section>
+
+
+<!-- =========================================================
+     AI STYLIST
+========================================================= -->
+
+<section
+    id="stylist"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            AI Stylist
+        </h2>
+
+        <p class="section-subtitle">
+            Your personal fashion assistant powered by Ollama.
+        </p>
+
+    </div>
+
+
+    <div class="ai-layout">
+
+
+        <div class="ai-panel">
+
+            <div class="ai-header">
+
+                <div class="ai-title">
+                    AI Fashion Assistant
+                </div>
+
+                <div class="ai-status">
+
+                    <span class="status-dot"></span>
+
+                    Ollama AI
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="chatMessages"
+                class="chat-messages"
+            >
+
+                <div class="message ai">
+                    Hello! I'm your AI fashion stylist.
+
+                    Tell me what you are looking for,
+                    your occasion, budget, preferred color,
+                    or style and I will recommend products
+                    from our collection.
+                </div>
+
+            </div>
+
+
+            <div class="chat-input-area">
+
+                <textarea
+                    id="chatInput"
+                    class="chat-input"
+                    placeholder="Ask me about fashion..."
+                    onkeydown="handleChatKey(event)"
+                ></textarea>
+
+                <button
+                    class="send-btn"
+                    onclick="sendChat()"
+                >
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <aside class="ai-side">
+
+            <h3>
+                Try asking
+            </h3>
+
+            <p>
+                Ask the AI stylist anything about our
+                fashion products.
+            </p>
+
+
+            <button
+                class="suggestion"
+                onclick="useSuggestion('I need a smart casual outfit for Dubai weather')"
+            >
+                Smart casual outfit for Dubai
+            </button>
+
+
+            <button
+                class="suggestion"
+                onclick="useSuggestion('Show me something under AED 150')"
+            >
+                Something under AED 150
+            </button>
+
+
+            <button
+                class="suggestion"
+                onclick="useSuggestion('I need an outfit for a dinner')"
+            >
+                Outfit for dinner
+            </button>
+
+
+            <button
+                class="suggestion"
+                onclick="useSuggestion('What can I wear with black?')"
+            >
+                What can I wear with black?
+            </button>
+
+
+            <button
+                class="suggestion"
+                onclick="useSuggestion('Recommend something for summer')"
+            >
+                Summer fashion
+            </button>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VISION AI
+========================================================= -->
+
+<section
+    id="vision"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            Vision AI
+        </h2>
+
+        <p class="section-subtitle">
+            Upload a fashion image and let AI analyze
+            the visible style and recommend products.
+        </p>
+
+    </div>
+
+
+    <div class="vision-layout">
+
+
+        <div
+            id="uploadArea"
+            class="vision-upload"
+        >
+
+            <div class="upload-content">
+
+                <div class="upload-icon">
+                    👁️
+                </div>
+
+                <h3>
+                    Upload Fashion Image
+                </h3>
+
+                <p>
+                    JPG, JPEG, PNG or WEBP
+                </p>
+
+
+                <label
+                    for="imageInput"
+                    class="file-btn"
+                >
+                    Choose Image
+                </label>
+
+                <input
+                    id="imageInput"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onchange="previewImage(event)"
+                >
+
+
+                <img
+                    id="previewImage"
+                    class="preview-image"
+                    alt="Preview"
+                >
+
+
+                <button
+                    id="analyzeButton"
+                    class="analyze-btn"
+                    onclick="analyzeVision()"
+                    disabled
+                >
+                    Analyze with Vision AI
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="vision-result">
+
+            <h3>
+                AI Analysis
+            </h3>
+
+
+            <div
+                id="visionText"
+                class="vision-text"
+            >
+                Upload an image to start the AI fashion
+                analysis.
+            </div>
+
+
+            <div
+                id="visionProducts"
+                class="vision-products"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CART
+========================================================= -->
+
+<section
+    id="cart"
+    class="section"
+>
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            Shopping Cart
+        </h2>
+
+        <p class="section-subtitle">
+            Review your selected products.
+        </p>
+
+    </div>
+
+
+    <div class="cart-layout">
+
+
+        <div
+            id="cartItems"
+            class="cart-items"
+        ></div>
+
+
+        <div class="cart-summary">
+
+            <h3>
+                Order Summary
+            </h3>
+
+            <br>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Items
+                </span>
+
+                <span id="summaryItems">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span id="summarySubtotal">
+                    AED 0
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <span>
+                    Free
+                </span>
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span id="summaryTotal">
+                    AED 0
+                </span>
+
+            </div>
+
+
+            <button
+                class="checkout-btn"
+                onclick="checkout()"
+            >
+                Place Order
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+
+
+/* =========================================================
+   GLOBAL STATE
+========================================================= */
+
+let products = [];
+
+let cart = [];
+
+let selectedImageBase64 = null;
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
+
+        await loadProducts();
+
+        await loadGenderProducts();
+
+        updateCart();
+
+    }
+);
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function showTab(
+    tabName,
+    clickedButton = null
+) {
+
+    document
+        .querySelectorAll(".section")
+        .forEach(section => {
+
+            section.classList.remove("active");
+
+        });
+
+
+    const target =
+        document.getElementById(tabName);
+
+    if (target) {
+
+        target.classList.add("active");
+
+    }
+
+
+    document
+        .querySelectorAll(".nav-tab")
+        .forEach(button => {
+
+            button.classList.remove("active");
+
+        });
+
+
+    const button =
+        clickedButton ||
+        document.querySelector(
+            `[data-tab="${tabName}"]`
+        );
+
+
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    if (tabName === "shop") {
+
+        loadProducts();
+
+    }
+
+
+    if (
+        tabName === "women" ||
+        tabName === "men"
+    ) {
+
+        loadGenderProducts();
+
+    }
+
+
+    if (tabName === "cart") {
+
+        updateCart();
+
+    }
+
+}
+
+
+/* =========================================================
+   API
+========================================================= */
+
+async function api(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(url, options);
+
+
+    if (!response.ok) {
+
+        let message =
+            "Request failed";
+
+        try {
+
+            const data =
+                await response.json();
+
+            message =
+                data.detail ||
+                message;
+
+        } catch (_) {}
+
+        throw new Error(message);
+
+    }
+
+
+    return response.json();
+
+}
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+async function loadProducts() {
+
+    const container =
+        document.getElementById(
+            "shopProducts"
+        );
+
+
+    if (!container) return;
+
+
+    container.innerHTML = `
+        <div class="loading">
+            <div class="spinner"></div>
+            Loading products...
+        </div>
+    `;
+
+
+    try {
+
+        const search =
+            document.getElementById(
+                "searchInput"
+            )?.value || "";
+
+
+        const category =
+            document.getElementById(
+                "categoryFilter"
+            )?.value || "";
+
+
+        const maxPrice =
+            document.getElementById(
+                "priceFilter"
+            )?.value || "";
+
+
+        const params =
+            new URLSearchParams();
+
+
+        if (search) {
+
+            params.set(
+                "q",
+                search
+            );
+
+        }
+
+
+        if (category) {
+
+            params.set(
+                "category",
+                category
+            );
+
+        }
+
+
+        if (maxPrice) {
+
+            params.set(
+                "max_price",
+                maxPrice
+            );
+
+        }
+
+
+        products =
+            await api(
+                `/api/products?${params.toString()}`
+            );
+
+
+        renderProducts(
+            products,
+            container
+        );
+
+
+    } catch (error) {
+
+        container.innerHTML = `
+            <div class="empty-products">
+                Unable to load products.
+                <br><br>
+                ${escapeHtml(error.message)}
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   WOMEN / MEN
+========================================================= */
+
+async function loadGenderProducts() {
+
+    const womenContainer =
+        document.getElementById(
+            "womenProducts"
+        );
+
+    const menContainer =
+        document.getElementById(
+            "menProducts"
+        );
+
+
+    try {
+
+        const all =
+            await api(
+                "/api/products"
+            );
+
+
+        const women =
+            all.filter(
+                product =>
+                    product.gender === "Women" ||
+                    product.gender === "Unisex"
+            );
+
+
+        const men =
+            all.filter(
+                product =>
+                    product.gender === "Men" ||
+                    product.gender === "Unisex"
+            );
+
+
+        renderProducts(
+            women,
+            womenContainer
+        );
+
+
+        renderProducts(
+            men,
+            menContainer
+        );
+
+
+    } catch (error) {
+
+        if (womenContainer) {
+
+            womenContainer.innerHTML =
+                `<div class="empty-products">
+                    Unable to load products.
+                </div>`;
+
+        }
+
+        if (menContainer) {
+
+            menContainer.innerHTML =
+                `<div class="empty-products">
+                    Unable to load products.
+                </div>`;
+
+        }
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER PRODUCTS
+========================================================= */
+
+function renderProducts(
+    list,
+    container
+) {
+
+    if (!container) return;
+
+
+    if (!list || list.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-products">
+                No products found.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        list.map(
+            productCard
+        ).join("");
+
+}
+
+
+/* =========================================================
+   PRODUCT CARD
+========================================================= */
+
+function productCard(product) {
+
+    const stockClass =
+        product.stock <= 7
+            ? "low-stock"
+            : "";
+
+
+    const stockText =
+        product.stock <= 7
+            ? `Only ${product.stock} left`
+            : `${product.stock} in stock`;
+
+
+    return `
+
+        <article class="product-card">
+
+            <img
+                class="product-image"
+                src="${escapeAttribute(product.image)}"
+                alt="${escapeAttribute(product.name)}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x700?text=Fashion'"
+            >
+
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    ${escapeHtml(product.category)}
+                </div>
+
+
+                <div class="product-name">
+                    ${escapeHtml(product.name)}
+                </div>
+
+
+                <div class="product-description">
+                    ${escapeHtml(product.description)}
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+                        AED ${Number(product.price).toFixed(0)}
+                    </div>
+
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+
+                <div class="stock ${stockClass}">
+                    ${stockText}
+                </div>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CART
+========================================================= */
+
+function addToCart(
+    productId
+) {
+
+    const product =
+        findProduct(productId);
+
+
+    if (!product) return;
+
+
+    if (product.stock <= 0) {
+
+        showToast(
+            "This product is out of stock."
+        );
+
+        return;
+
+    }
+
+
+    const existing =
+        cart.find(
+            item =>
+                item.id === product.id
+        );
+
+
+    if (existing) {
+
+        if (
+            existing.quantity >=
+            product.stock
+        ) {
+
+            showToast(
+                "Maximum available stock reached."
+            );
+
+            return;
+
+        }
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+
+    }
+
+
+    saveCart();
+
+    updateCart();
+
+    showToast(
+        `${product.name} added to cart`
+    );
+
+}
+
+
+function findProduct(
+    id
+) {
+
+    let product =
+        products.find(
+            p =>
+                Number(p.id) ===
+                Number(id)
+        );
+
+
+    if (product) return product;
+
+
+    for (
+        const item of cart
+    ) {
+
+        if (
+            Number(item.id) ===
+            Number(id)
+        ) {
+
+            return item;
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+function removeFromCart(
+    id
+) {
+
+    cart =
+        cart.filter(
+            item =>
+                Number(item.id) !==
+                Number(id)
+        );
+
+
+    saveCart();
+
+    updateCart();
+
+}
+
+
+function changeQuantity(
+    id,
+    amount
+) {
+
+    const item =
+        cart.find(
+            product =>
+                Number(product.id) ===
+                Number(id)
+        );
+
+
+    if (!item) return;
+
+
+    item.quantity += amount;
+
+
+    if (item.quantity <= 0) {
+
+        removeFromCart(id);
+
+        return;
+
+    }
+
+
+    if (
+        item.quantity >
+        item.stock
+    ) {
+
+        item.quantity =
+            item.stock;
+
+        showToast(
+            "Maximum available stock reached."
+        );
+
+    }
+
+
+    saveCart();
+
+    updateCart();
+
+}
+
+
+function saveCart() {
+
+    localStorage.setItem(
+        "aiFashionCart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+function loadCart() {
+
+    try {
+
+        const saved =
+            localStorage.getItem(
+                "aiFashionCart"
+            );
+
+
+        if (saved) {
+
+            cart =
+                JSON.parse(saved);
+
+        }
+
+    } catch (_) {
+
+        cart = [];
+
+    }
+
+}
+
+
+function updateCart() {
+
+    loadCart();
+
+
+    const count =
+        cart.reduce(
+            (sum, item) =>
+                sum + item.quantity,
+            0
+        );
+
+
+    const countElement =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    if (countElement) {
+
+        countElement.textContent =
+            count;
+
+    }
+
+
+    renderCart();
+
+}
+
+
+function renderCart() {
+
+    const container =
+        document.getElementById(
+            "cartItems"
+        );
+
+
+    if (!container) return;
+
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-products">
+
+                <div style="font-size:40px;margin-bottom:15px;">
+                    🛒
+                </div>
+
+                Your cart is empty.
+
+                <br><br>
+
+                <button
+                    class="primary-btn"
+                    style="background:#111;color:white;"
+                    onclick="showTab('shop')"
+                >
+                    Start Shopping
+                </button>
+
+            </div>
+        `;
+
+
+        updateSummary();
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        cart.map(
+            item => `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${escapeAttribute(item.image)}"
+                        alt="${escapeAttribute(item.name)}"
+                        onerror="this.src='https://placehold.co/200x250?text=Fashion'"
+                    >
+
+
+                    <div class="cart-item-info">
+
+                        <div class="cart-item-name">
+                            ${escapeHtml(item.name)}
+                        </div>
+
+                        <div class="cart-item-price">
+                            AED ${Number(item.price).toFixed(0)}
+                        </div>
+
+                    </div>
+
+
+                    <div class="quantity-control">
+
+                        <button
+                            onclick="changeQuantity(${item.id}, -1)"
+                        >
+                            −
+                        </button>
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            onclick="changeQuantity(${item.id}, 1)"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <div>
+                        AED
+                        ${(
+                            Number(item.price) *
+                            item.quantity
+                        ).toFixed(0)}
+                    </div>
+
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeFromCart(${item.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            `
+        )
+        .join("");
+
+
+    updateSummary();
+
+}
+
+
+function updateSummary() {
+
+    const count =
+        cart.reduce(
+            (sum, item) =>
+                sum + item.quantity,
+            0
+        );
+
+
+    const total =
+        cart.reduce(
+            (sum, item) =>
+                sum +
+                Number(item.price) *
+                item.quantity,
+            0
+        );
+
+
+    const itemsElement =
+        document.getElementById(
+            "summaryItems"
+        );
+
+
+    const subtotalElement =
+        document.getElementById(
+            "summarySubtotal"
+        );
+
+
+    const totalElement =
+        document.getElementById(
+            "summaryTotal"
+        );
+
+
+    if (itemsElement) {
+
+        itemsElement.textContent =
+            count;
+
+    }
+
+
+    if (subtotalElement) {
+
+        subtotalElement.textContent =
+            `AED ${total.toFixed(0)}`;
+
+    }
+
+
+    if (totalElement) {
+
+        totalElement.textContent =
+            `AED ${total.toFixed(0)}`;
+
+    }
+
+}
+
+
+/* =========================================================
+   CHECKOUT
+========================================================= */
+
+async function checkout() {
+
+    if (cart.length === 0) {
+
+        showToast(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+    const total =
+        cart.reduce(
+            (sum, item) =>
+                sum +
+                Number(item.price) *
+                item.quantity,
+            0
+        );
+
+
+    const items =
+        cart.map(
+            item => ({
+                id: item.id,
+
+                quantity:
+                    item.quantity
+            })
+        );
+
+
+    try {
+
+        const result =
+            await api(
+                "/api/orders",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            items,
+                            total
+                        })
+                }
+            );
+
+
+        cart = [];
+
+        saveCart();
+
+        updateCart();
+
+
+        showToast(
+            `Order #${result.order_id} placed successfully`
+        );
+
+
+        showTab("home");
+
+
+    } catch (error) {
+
+        showToast(
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   AI CHAT
+========================================================= */
+
+function handleChatKey(
+    event
+) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+
+        event.preventDefault();
+
+        sendChat();
+
+    }
+
+}
+
+
+function useSuggestion(
+    text
+) {
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    input.value = text;
+
+    input.focus();
+
+}
+
+
+function addChatMessage(
+    text,
+    type
+) {
+
+    const messages =
+        document.getElementById(
+            "chatMessages"
+        );
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    message.className =
+        `message ${type}`;
+
+
+    message.textContent =
+        text;
+
+
+    messages.appendChild(
+        message
+    );
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+}
+
+
+async function sendChat() {
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    const message =
+        input.value.trim();
+
+
+    if (!message) return;
+
+
+    addChatMessage(
+        message,
+        "user"
+    );
+
+
+    input.value = "";
+
+
+    addChatMessage(
+        "Thinking...",
+        "ai"
+    );
+
+
+    const messages =
+        document.getElementById(
+            "chatMessages"
+        );
+
+
+    const thinking =
+        messages.lastElementChild;
+
+
+    try {
+
+        const result =
+            await api(
+                "/api/ai/chat",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            message
+                        })
+                }
+            );
+
+
+        thinking.textContent =
+            result.reply ||
+            "I could not generate a response.";
+
+    } catch (error) {
+
+        thinking.textContent =
+            "AI assistant error: " +
+            error.message;
+
+    }
+
+
+    messages.scrollTop =
+        messages.scrollHeight;
+
+}
+
+
+/* =========================================================
+   VISION AI
+========================================================= */
+
+function previewImage(
+    event
+) {
+
+    const file =
+        event.target.files[0];
+
+
+    if (!file) return;
+
+
+    if (
+        ![
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ].includes(
+            file.type
+        )
+    ) {
+
+        showToast(
+            "Please select JPG, PNG or WEBP."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        file.size >
+        10 * 1024 * 1024
+    ) {
+
+        showToast(
+            "Image must be smaller than 10 MB."
+        );
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function (e) {
+
+            selectedImageBase64 =
+                e.target.result;
+
+
+            const preview =
+                document.getElementById(
+                    "previewImage"
+                );
+
+
+            preview.src =
+                selectedImageBase64;
+
+
+            preview.style.display =
+                "block";
+
+
+            document.querySelector(
+                ".upload-icon"
+            ).style.display =
+                "none";
+
+
+            document.querySelector(
+                ".upload-content h3"
+            ).textContent =
+                "Image Ready";
+
+
+            document.querySelector(
+                ".upload-content p"
+            ).textContent =
+                file.name;
+
+
+            document.getElementById(
+                "analyzeButton"
+            ).disabled =
+                false;
+
+        };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+async function analyzeVision() {
+
+    if (!selectedImageBase64) {
+
+        showToast(
+            "Please upload an image first."
+        );
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "analyzeButton"
+        );
+
+
+    const resultText =
+        document.getElementById(
+            "visionText"
+        );
+
+
+    const productsContainer =
+        document.getElementById(
+            "visionProducts"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.textContent =
+        "Analyzing...";
+
+
+    resultText.textContent =
+        "Vision AI is analyzing the image...";
+
+
+    productsContainer.innerHTML =
+        "";
+
+
+    try {
+
+        const result =
+            await api(
+                "/api/ai/vision",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            image:
+                                selectedImageBase64,
+
+                            message:
+                                "Analyze this fashion image and recommend matching products from the catalog."
+                        })
+                }
+            );
+
+
+        resultText.textContent =
+            result.reply ||
+            "No analysis was returned.";
+
+
+        renderVisionProducts(
+            result.products || []
+        );
+
+
+    } catch (error) {
+
+        resultText.textContent =
+            "Vision AI error: " +
+            error.message;
+
+    }
+
+
+    button.disabled =
+        false;
+
+
+    button.textContent =
+        "Analyze with Vision AI";
+
+}
+
+
+function renderVisionProducts(
+    list
+) {
+
+    const container =
+        document.getElementById(
+            "visionProducts"
+        );
+
+
+    if (!list.length) {
+
+        container.innerHTML =
+            "";
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        list.map(
+            product => `
+
+                <div class="mini-product">
+
+                    <img
+                        src="${escapeAttribute(product.image)}"
+                        alt="${escapeAttribute(product.name)}"
+                        onerror="this.src='https://placehold.co/100x120?text=Fashion'"
+                    >
+
+                    <div class="mini-product-info">
+
+                        <div class="mini-product-name">
+                            ${escapeHtml(product.name)}
+                        </div>
+
+                        <div class="mini-product-price">
+                            AED ${Number(product.price).toFixed(0)}
+                        </div>
+
+                        <button
+                            class="add-btn"
+                            style="margin-top:7px;"
+                            onclick="addToCart(${product.id})"
+                        >
+                            Add
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `
+        )
+        .join("");
+
+}
+
+
+/* =========================================================
+   DRAG & DROP VISION
+========================================================= */
+
+const uploadArea =
+    document.getElementById(
+        "uploadArea"
+    );
+
+
+if (uploadArea) {
+
+    uploadArea.addEventListener(
+        "dragover",
+        function (event) {
+
+            event.preventDefault();
+
+            uploadArea.classList.add(
+                "dragover"
+            );
+
+        }
+    );
+
+
+    uploadArea.addEventListener(
+        "dragleave",
+        function () {
+
+            uploadArea.classList.remove(
+                "dragover"
+            );
+
+        }
+    );
+
+
+    uploadArea.addEventListener(
+        "drop",
+        function (event) {
+
+            event.preventDefault();
+
+            uploadArea.classList.remove(
+                "dragover"
+            );
+
+
+            const file =
+                event.dataTransfer.files[0];
+
+
+            if (!file) return;
+
+
+            const input =
+                document.getElementById(
+                    "imageInput"
+                );
+
+
+            const dataTransfer =
+                new DataTransfer();
+
+
+            dataTransfer.items.add(
+                file
+            );
+
+
+            input.files =
+                dataTransfer.files;
+
+
+            input.dispatchEvent(
+                new Event(
+                    "change"
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(
+    message
+) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(
+            function () {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2500
+        );
+
+}
+
+
+/* =========================================================
+   SECURITY / HTML ESCAPING
+========================================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeAttribute(
+    value
+) {
+
+    return escapeHtml(
+        value
+    );
+
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadCart();
+
+</script>
+
+</body>
+</html>
